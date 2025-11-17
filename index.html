@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blegan Gaming | YT</title>
+    <link rel="icon" href="assets/G Logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/8c1f98f5f0.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Electrolize&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 w-full bg-black bg-opacity-80 backdrop-blur-sm z-50 border-b border-red-700">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="flex font-semibold neon-text glitch items-end">
+                <img width="200px" src="assets/name l g.png" alt="BLEGAN GAMING" />
+                <span class="ml-[-70px] mb-[-1px]">GAMING</span>
+            </h1>
+            <!-- Hamburger button (visible on small screens) -->
+            <button id="menu-btn" class="block md:hidden text-red-400 focus:outline-none z-60">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+            <!-- Desktop navigation -->
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#home" class="text-red-400 hover:text-white transition duration-300 neon-text" onclick="navigateToSection('home')">HOME</a></li>
+                <li><a href="#about" class="text-red-400 hover:text-white transition duration-300 neon-text" onclick="navigateToSection('about')">ABOUT</a></li>
+                <li><a href="#content" class="text-red-400 hover:text-white transition duration-300 neon-text" onclick="navigateToSection('content')">CONTENT</a></li>
+                <li><a href="#game" class="text-white hover:text-red-400 transition duration-300 neon-text" onclick="navigateToSection('game')">MINI-GAME</a></li>
+                <li><a href="#contact" class="text-red-400 hover:text-white transition duration-300 neon-text" onclick="navigateToSection('contact')">CONTACT</a></li>
+            </ul>
+        </nav>
+
+        <!-- Off-canvas menu (mobile) -->
+        <div id="offcanvas" class="fixed top-0 left-0 h-full w-64 bg-black bg-opacity-10 backdrop-blur-md transform         -translate-x-full transition-transform duration-300 ease-in-out z-50">
+            <div class="flex justify-between items-center px-6 py-4 border-b border-red-700">
+                <h2 class="text-red-400 font-semibold text-lg">Menu</h2>
+                <button id="close-btn" class="text-red-400 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <ul class="flex flex-col mt-6 space-y-6 px-6 bg-black bg-opacity-50 backdrop-blur border-red-700 border-b">
+                <li><a href="#home" class="text-red-400 hover:text-white neon-text text-lg" onclick="navigateToSection('home'); closeMenu()">HOME</a></li>
+                <li><a href="#about" class="text-red-400 hover:text-white neon-text text-lg" onclick="navigateToSection('about'); closeMenu()">ABOUT</a></li>
+                <li><a href="#content" class="text-red-400 hover:text-white neon-text text-lg" onclick="navigateToSection('content'); closeMenu()">CONTENT</a></li>
+                <li><a href="#game" class="text-white hover:text-red-400 neon-text text-lg" onclick="navigateToSection('game'); closeMenu()">MINI-GAME</a></li>
+                <li><a href="#contact" class="text-red-400 hover:text-white neon-text text-lg" onclick="navigateToSection('contact'); closeMenu()">CONTACT</a></li>
+            </ul>
+        </div>
+
+        <!-- Overlay -->
+        <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm hidden z-40"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative flex items-center justify-center min-h-screen bg-cover bg-center" 
+            style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(70, 25, 25, 0.6), rgba(255, 0, 0, 0.6)), url('assets/Name G.png');">
+        <!-- Overlay with opacity -->
+        <div class="absolute inset-0 bg-black opacity-70"></div>
+        <div class="container mx-auto px-6 text-center relative z-10 py-16 md:py-20">
+            <div class="scroll-reveal">
+                <!-- Logo -->
+                <img src="assets/G Logo.png" alt="Blegan Gaming Logo" class="mx-auto w-40 sm:w-56 md:w-96 mb-8 pulse-effect" />
+                <!-- Heading -->
+                <h2 class="text-3xl sm:text-5xl md:text-8xl font-extrabold text-white mb-6 neon-text glitch leading-tight">
+                    WELCOME TO BLEGAN GAMING
+                </h2>
+                <!-- Subtext -->
+                <p class="text-base sm:text-lg md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto px-4">
+                    Your portal to epic gaming adventures, live streams, and exclusive content.
+                </p>
+                <!-- Buttons -->
+                <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6 px-4">
+                    <a href="https://www.youtube.com/@blegangaming" target="_blank" class="btn-primary">
+                        WATCH ON YOUTUBE
+                    </a>
+                    <a href="#content" class="btn-secondary">
+                        EXPLORE CONTENT
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-900 bg-opacity-70">
+        <div class="container mx-auto px-6">
+            <h3 class="text-5xl font-bold text-center mb-16 neon-text scroll-reveal">ABOUT</h3>
+            <div class="md:flex items-center md:space-x-12">
+                <div class="md:w-1/2 mb-10 md:mb-0 scroll-reveal">
+                    <!-- Responsive image -->
+                    <img src="assets/1631599086928.jpg" alt="Blegan Gaming Profile" class="rounded-lg animated-border w-full h-auto object-cover" />
+                </div>
+                <div class="md:w-1/2 space-y-6 scroll-reveal text-center md:text-left">
+                    <p class="text-lg leading-relaxed text-gray-300">
+                        Hey there! I'm Blegan, your friendly neighborhood gamer with a passion for all things virtual. From heart-pounding shooters to immersive RPGs, I dive headfirst into the gaming universe to bring you the best content and live streams.
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-300">
+                        Whether you're here for epic gameplay, tips and tricks, or just to hang out with a community of like-minded gamers, you've come to the right place. Join me on this adventure as we explore new worlds, conquer challenges, and have a blast together!
+                    </p>
+                    <div class="pt-4">
+                        <a href="https://www.facebook.com/blegangaming/" target="_blank" class="btn-secondary inline-block px-6 py-3 text-base rounded-md hover:bg-blue-600 transition">
+                            FOLLOW ON FACEBOOK
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section (Videos & Streams) -->
+    <section id="content" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <h3 class="text-5xl font-bold text-center mb-16 neon-text scroll-reveal">
+            VIDEOS & LIVE FEEDS
+            </h3>
+
+            <!-- Latest Uploads / Featured Video -->
+            <div class="mb-20 scroll-reveal">
+                <h4 class="text-4xl font-bold text-center mb-8 neon-text">LATEST BROADCAST</h4>
+                <div class="video-container animated-border relative pb-[56.25%] h-0 overflow-hidden">
+                    <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/tw1T26Velzo?si=kVoKBVYTeJdhfSbr" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p class="text-center text-gray-400 mt-6 text-lg">
+                    Dive into the latest adventures and epic moments from our channel.
+                </p>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 scroll-reveal">
+                <div class="animated-border p-6 rounded-lg text-center">
+                    <h4 class="text-2xl font-bold mb-4 neon-text">EPIC GAMEPLAY</h4>
+                    <div class="video-container mb-4 relative pb-[56.25%] h-0 overflow-hidden">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/C4JhWdXA7Dk?si=9UhCllw6BwMuiB8B" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <p class="text-gray-400">
+                    Thrilling moments and highlights from top games.
+                    </p>
+                </div>
+
+                <div class="animated-border p-6 rounded-lg text-center">
+                    <h4 class="text-2xl font-bold mb-4 neon-text">LIVE STREAM HIGHLIGHTS</h4>
+                    <div class="video-container mb-4 relative pb-[56.25%] h-0 overflow-hidden">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/SbLcPBjvPoQ?si=P7EglRIQSn3zcTsM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <p class="text-gray-400">
+                    Catch up on the best moments from our live streams.
+                    </p>
+                </div>
+
+                <div class="animated-border p-6 rounded-lg text-center">
+                    <h4 class="text-2xl font-bold mb-4 neon-text">TUTORIALS & GUIDES</h4>
+                    <div class="video-container mb-4 relative pb-[56.25%] h-0 overflow-hidden">
+                        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/VIDEO_ID_FOR_UNTITLED_389" frameborder="0" allowfullscreen title="Tutorials & Guides"></iframe>
+                    </div>
+                    <p class="text-gray-400">Master your favorite games with our expert tips.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-16 scroll-reveal">
+                <a href="https://www.youtube.com/@blegangaming/videos" target="_blank" class="btn-primary">
+                    VIEW ALL VIDEOS & PLAYLISTS
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Web Game Section -->
+    <section id="game" class="py-20 bg-gray-900 bg-opacity-70">
+  <div class="container mx-auto px-6 text-center">
+    <h3 class="text-3xl md:text-5xl font-bold mb-10 neon-text scroll-reveal">
+      PLAY <span class="glitch">ASTEROID DODGER</span>
+    </h3>
+
+    <div class="max-w-3xl mx-auto animated-border p-4 md:p-6 rounded-lg scroll-reveal">
+      <!-- Responsive Canvas -->
+      <div class="relative w-full" style="padding-top: 66.66%;">
+        <canvas 
+          id="gameCanvas"
+          class="absolute top-0 left-0 w-full h-full border rounded-lg"
+          tabindex="0">
+        </canvas>
+      </div>
+
+      <!-- Controls -->
+      <div class="game-controls mt-6">
+        <span class="game-score block text-lg md:text-xl font-semibold">
+          SCORE: <span id="score">0</span>
+        </span>
+
+        <div class="game-instructions mt-3 text-sm md:text-base">
+          <p>
+            Use <strong>Arrow Keys</strong>, <strong>WASD</strong>, your <strong>Mouse</strong>, 
+            or the <strong>buttons below</strong> to move your ship. Avoid the asteroids!
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-6">
+          <button id="startGameBtn" class="btn-primary px-6 py-2 rounded-lg">START GAME</button>
+          <button id="restartGameBtn" class="btn-secondary px-6 py-2 rounded-lg hidden">RESTART GAME</button>
+        </div>
+
+        <!-- On-screen buttons (for mobile) -->
+        <div class="mt-6 grid grid-cols-3 gap-2 w-40 mx-auto select-none">
+          <button class="moveBtn col-span-3 py-2 bg-gray-700 rounded-lg" data-dir="up">▲</button>
+          <button class="moveBtn py-2 bg-gray-700 rounded-lg" data-dir="left">◀</button>
+          <button class="moveBtn py-2 bg-gray-700 rounded-lg" data-dir="down">▼</button>
+          <button class="moveBtn py-2 bg-gray-700 rounded-lg" data-dir="right">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- Call to Action / Join Community -->
+    <section class="py-20 bg-gray-800 bg-opacity-70 text-center">
+        <div class="container mx-auto px-6 scroll-reveal">
+            <h3 class="text-4xl font-bold mb-8 neon-text">JOIN THE BLEGAN SQUAD</h3>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Become part of an ever-growing community of passionate gamers. Connect, share, and conquer together!
+            </p>
+            <div class="flex flex-col md:flex-row justify-center md:space-x-6 space-y-4 md:space-y-0">
+                <a href="https://discord.gg/BVVTGGsv" target="_blank" class="btn-primary">
+                    JOIN DISCORD
+                </a>
+                <a href="https://www.instagram.com/blegangaming/" target="_blank" class="btn-secondary">
+                    INSTAGRAM
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-black">
+        <div class="container mx-auto px-6 sm:px-12 lg:px-24">
+            <h3 class="text-4xl sm:text-5xl font-bold text-center mb-12 sm:mb-16 neon-text scroll-reveal">
+                CONTACT ME
+            </h3>
+            <div class="max-w-2xl mx-auto animated-border p-6 sm:p-8 rounded-lg scroll-reveal">
+                <p class="text-base sm:text-lg text-gray-300 mb-6 sm:mb-8 text-center">
+                    Have questions, collaboration ideas, or just want to say hi? Drop a message below!
+                </p>
+                <form action="#" method="POST" onsubmit="showTransmission(); return false;">
+                    <div class="mb-4 sm:mb-6">
+                        <label for="name" class="block text-base sm:text-lg font-bold mb-1 sm:mb-2 neon-text">
+                            Your Name
+                        </label>
+                        <input type="text" id="name" name="name" class="w-full p-2 sm:p-3 bg-gray-800 border border-red-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-red-500" required/>
+                    </div>
+                    <div class="mb-4 sm:mb-6">
+                        <label for="email" class="block text-base sm:text-lg font-bold mb-1 sm:mb-2 neon-text">
+                            Email Address
+                        </label>
+                        <input type="email" id="email" name="email" class="w-full p-2 sm:p-3 bg-gray-800 border border-red-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-red-500" required/>
+                    </div>
+                    <div class="mb-4 sm:mb-6">
+                        <label for="message" class="block text-base sm:text-lg font-bold mb-1 sm:mb-2 neon-text">
+                            Message
+                        </label>
+                        <textarea id="message" name="message" rows="4" sm:rows="6" class="w-full p-2 sm:p-3 bg-gray-800 border border-red-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-red-500" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-full py-3 sm:py-4 text-lg sm:text-xl">
+                        SEND
+                    </button>
+                </form>
+                <div id="transmission-status" class="mt-6 text-center text-green-500 font-bold hidden">
+                    Message received! Stand by for reply.
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="py-5 bg-gray-900 border-t border-red-700 text-center text-gray-500">
+        <div class="container mx-auto pb-4 hidden sm:flex sm:flex-row justify-center sm:space-x-8 space-y-4 sm:space-y-0">
+            <a href="#home" class="text-red-400 hover:text-white transition glow-text" onclick="navigateToSection('home')">HOME</a>
+            <a href="#about" class="text-red-400 hover:text-white transition glow-text" onclick="navigateToSection('about')">ABOUT</a>
+            <a href="#content" class="text-red-400 hover:text-white transition glow-text" onclick="navigateToSection('content')">CONTENT</a>
+            <a href="#game" class="text-white hover:text-red-400 transition glow-text" onclick="navigateToSection('game')">MINI-GAME</a>
+            <a href="#contact" class="text-red-400 hover:text-white transition glow-text" onclick="navigateToSection('contact')">CONTACT</a>
+        </div>
+        <div class="container mx-auto mt-4">
+            <p class="text-xs sm:text-sm md:text-base">&copy; 2025 Blegan Gaming | All rights reserved | Powered by the cosmos</p>
+            <div class="mt-4 flex justify-center space-x-6">
+            <a href="https://www.youtube.com/@blegangaming" target="_blank" class="text-gray-400 hover:text-white transition duration-300" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="https://www.facebook.com/blegangaming/" target="_blank" class="text-gray-400 hover:text-white transition duration-300" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a href="https://discord.gg/BVVTGGsv" target="_blank" class="text-gray-400 hover:text-white transition duration-300" aria-label="Discord">
+                <i class="fa-brands fa-discord"></i>
+            </a>
+            <a href="https://www.instagram.com/blegangaming/" target="_blank" class="text-gray-400 hover:text-white transition duration-300" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
